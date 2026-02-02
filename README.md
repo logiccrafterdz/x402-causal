@@ -2,10 +2,7 @@
 
 **Stateless, concurrency-safe X402 hooks for Autonomous Agents.**
 
-[![NPM Version](https://img.shields.io/npm/v/x402-causal?color=blue)](https://www.npmjs.com/package/x402-causal)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
-
-## 💡 Motivation: The "Nonce Race" Problem
+## Motivation: The "Nonce Race" Problem
 
 Standard X402 client implementations often close over shared state (like nonces or internal counters) to handle the `402 Payment Required` → `Retry` flow. In **Autonomous Agentic Workflows**, where an LLM or Multi-Agent System might trigger dozens of parallel tool calls:
 
@@ -17,7 +14,7 @@ Standard X402 client implementations often close over shared state (like nonces 
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
 -   **Zero Global State**: Every `wrapFetch` call is isolated. Safe for `Promise.all()`.
 -   **Causal Metadata**: Embed agent IDs, task intent, and parent event IDs into the X402 `extensions` field.
@@ -26,7 +23,7 @@ Standard X402 client implementations often close over shared state (like nonces 
 
 ---
 
-## 🤖 Built for AI Agents & MCP
+## Built for AI Agents & MCP
 
 In an Agentic environment (e.g., [MCP](https://modelcontextprotocol.io)), you can track a specific "Thought" through the payment layer:
 
@@ -44,7 +41,7 @@ await Promise.all([
 
 ---
 
-## 🛠️ Usage & Concurrency
+## Usage & Concurrency
 
 ### Parallel Requests (Demo)
 `HttpxHooks` ensures that even with hundreds of parallel requests, each "Retry" flow is unique to the original request trigger.
