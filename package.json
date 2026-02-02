@@ -1,31 +1,31 @@
 {
-  "name": "x402-causal",
-  "version": "0.1.0",
-  "description": "Stateless, concurrency-safe X402 client hooks with causal metadata.",
-  "main": "dist/index.js",
-  "module": "dist/index.mjs",
-  "types": "dist/index.d.ts",
-  "type": "module",
-  "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts",
-    "test": "tsx examples/test-hooks.ts"
-  },
-  "keywords": [
-    "x402",
-    "payment",
-    "protocol",
-    "causal",
-    "hooks"
-  ],
-  "author": "",
-  "license": "Apache-2.0",
-  "dependencies": {
-    "viem": "^2.21.0"
-  },
-  "devDependencies": {
-    "tsup": "^8.3.5",
-    "tsx": "^4.19.2",
-    "typescript": "^5.6.3",
-    "@types/node": "^22.9.0"
-  }
+    "name": "x402-causal",
+    "version": "0.1.0",
+    "description": "Stateless, concurrency-safe X402 client hooks with causal metadata.",
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "type": "module",
+    "scripts": {
+        "build": "tsup src/index.ts --format cjs,esm --dts",
+        "test": "tsx examples/test-hooks.ts"
+    },
+    "keywords": [
+        "x402",
+        "payment",
+        "protocol",
+        "causal",
+        "hooks"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "viem": "^2.21.0"
+    },
+    "devDependencies": {
+        "tsup": "^8.3.5",
+        "tsx": "^4.19.2",
+        "typescript": "^5.6.3",
+        "@types/node": "^22.9.0"
+    }
 }
