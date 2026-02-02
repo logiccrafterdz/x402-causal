@@ -1,18 +1,68 @@
 # x402-causal
 
-Stateless, concurrency-safe X402 client hooks with causal metadata tracking. This package provides a modular, "hook-based" approach to handling X402 payments in autonomous agentic environments.
+**Stateless, concurrency-safe X402 hooks for Autonomous Agents.**
 
-## HttpxHooks
+[![NPM Version](https://img.shields.io/npm/v/x402-causal?color=blue)](https://www.npmjs.com/package/x402-causal)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
-`HttpxHooks` is the core utility of this package. It allows you to wrap any standard `fetch` function to automatically handle `402 Payment Required` challenges while embedding arbitrary metadata for causal tracking.
+## 💡 Motivation: The "Nonce Race" Problem
 
-### Key Features
+Standard X402 client implementations often close over shared state (like nonces or internal counters) to handle the `402 Payment Required` → `Retry` flow. In **Autonomous Agentic Workflows**, where an LLM or Multi-Agent System might trigger dozens of parallel tool calls:
 
-- **Purely Stateless**: Does not maintain internal request order or global counters, making it safe for parallel agent requests.
-- **Causal Metadata**: Automatically serializes and embeds intent/tracking data into the X402 `extensions` field.
-- **Protocol Agnostic**: Works with both v1 (`X-PAYMENT`) and v2 (`PAYMENT-SIGNATURE`) headers.
+1.  **State Contamination**: Requests can leak data into each other's closure scopes.
+2.  **Nonce Races**: Concurrent requests might attempt to use the same transaction nonce or local state ID.
+3.  **Causal Blindness**: Resource servers receive payments but don't know *which* specific sub-task or agent intent triggered them.
 
-## Quick Start
+`x402-causal` solves this via **pure, stateless hooks** and **isolated causal metadata**.
+
+---
+
+## 🚀 Key Features
+
+-   **Zero Global State**: Every `wrapFetch` call is isolated. Safe for `Promise.all()`.
+-   **Causal Metadata**: Embed agent IDs, task intent, and parent event IDs into the X402 `extensions` field.
+-   **Causal Echo**: Get cryptographic acknowledgment from the server that your context was received.
+-   **Protocol Compliant**: Strictly follows X402 spec. No modifications to cores or facilitators.
+
+---
+
+## 🤖 Built for AI Agents & MCP
+
+In an Agentic environment (e.g., [MCP](https://modelcontextprotocol.io)), you can track a specific "Thought" through the payment layer:
+
+```typescript
+import { HttpxHooks } from 'x402-causal';
+
+const agentFetch = HttpxHooks.wrapFetch(fetch, createPayment);
+
+// Parallel execution with distinct intent
+await Promise.all([
+  agentFetch(URL_1, {}, { causalId: 'task-A', purpose: 'searching_vectors' }),
+  agentFetch(URL_2, {}, { causalId: 'task-B', purpose: 'summarizing_text' })
+]);
+```
+
+---
+
+## 🛠️ Usage & Concurrency
+
+### Parallel Requests (Demo)
+`HttpxHooks` ensures that even with hundreds of parallel requests, each "Retry" flow is unique to the original request trigger.
+
+```typescript
+import { HttpxHooks } from 'x402-causal';
+
+const fetchWithPayment = HttpxHooks.wrapFetch(window.fetch, async (requirements) => {
+  return client.createPaymentPayload(requirements);
+});
+
+// Fire and forget - context is isolated
+const results = await Promise.all(
+  Array.from({ length: 10 }).map((_, i) => 
+    fetchWithPayment('/api/data', {}, { causalId: `request-${i}` })
+  )
+);
+```
 
 ```typescript
 import { HttpxHooks } from 'x402-causal';
